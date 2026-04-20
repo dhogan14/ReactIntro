@@ -1,0 +1,20 @@
+
+const basePath = "http://localhost:8080/parking";
+
+export const getOverview = () => fetch(basePath).then((data) => data.json());
+
+export const parkCar = (carInfo) =>
+  fetch(basePath, {
+    method: "POST",
+    headers: { "Content-Type": "Application/JSON", },
+    body: JSON.stringify(carInfo),
+  });
+
+export const getBill = (vehicleReg) =>
+  fetch(`${basePath}/bill`, {
+    method: "POST",
+    headers: { "Content-Type": "Application/JSON", },
+    body: vehicleReg,
+  });
+
+export const getSummary = () => fetch(`${basePath}/summary`).then((data) => data.json());
